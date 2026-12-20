@@ -1,0 +1,7 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+gspread==6.2.1
+google-auth==2.63.1
+python-dotenv==1.2.4
+pydantic==2.14.4
+mcp==2.4.0
