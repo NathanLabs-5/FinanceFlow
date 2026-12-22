@@ -71,3 +71,13 @@ O FinanceFlow foi desenvolvido com uma arquitetura dividida em camadas, separand
 - Angular
 - TypeScript
 - HTML5
+# Clone o projeto
+git clone https://github.com/NathanLabs-5/FinanceFlow.git
+
+cd FinanceFlow
+
+# Instale as dependências previamente
+# Configure as credenciais e o ambiente
+
+# Inicie o FinanceFlow
+./start.sh
