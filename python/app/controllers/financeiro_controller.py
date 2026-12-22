@@ -20,3 +20,6 @@ def criar_lancamento(lancamento: LancamentoCreate):
     return financeiro_service.cadastrar_lancamento(
         lancamento.model_dump()
     )
+@router.get("/lancamentos")
+def listar_lancamentos():
+    return financeiro_service.obter_lancamentos()

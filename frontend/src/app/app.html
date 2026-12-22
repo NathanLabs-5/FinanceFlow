@@ -1,198 +1,154 @@
-<div class="layout">
+<div class="chat-layout">
 
-  <aside class="sidebar">
+  <header class="topbar">
     <div class="brand">
       <div class="brand-icon">F</div>
-      <span>FinanceFlow</span>
+      <div>
+        <strong>FinanceFlow</strong>
+        <small>Seu assistente financeiro</small>
+      </div>
     </div>
 
-    <div class="menu-label">MENU PRINCIPAL</div>
+    <span class="connection-status">
+      <span class="status-dot"></span>
+      API FinanceFlow
+    </span>
+  </header>
 
-    <nav>
-      <a class="nav-item active">
-        <span>▦</span> Visão geral
-      </a>
-      <a class="nav-item">
-        <span>↕</span> Lançamentos
-      </a>
-      <a class="nav-item">
-        <span>◷</span> Categorias
-      </a>
-      <a class="nav-item">
-        <span>✧</span> Assistente IA
-      </a>
-    </nav>
+  <main class="chat-main">
 
-    <div class="sidebar-bottom">
-      <div class="profile">
-        <div class="avatar">N</div>
-        <div>
-          <strong>Nathan</strong>
-          <small>Conta pessoal</small>
+    @if (mensagens.length === 0) {
+      <section class="welcome">
+        <div class="welcome-icon">✦</div>
+        <h1>Como posso ajudar com suas finanças?</h1>
+        <p>
+          Consulte seus dados, acompanhe seus gastos ou registre
+          novas movimentações.
+        </p>
+
+        <div class="suggestions">
+          @for (sugestao of sugestoes; track sugestao) {
+            <button
+              class="suggestion-card"
+              (click)="executarSugestao(sugestao)">
+              <span>✧</span>
+              {{ sugestao }}
+            </button>
+          }
         </div>
-      </div>
-    </div>
-  </aside>
+      </section>
+    }
 
-  <main class="main-content">
+    <section class="messages">
 
-    <header class="topbar">
-      <div>
-        <span class="breadcrumb">Financeiro / Visão geral</span>
-        <h1>Visão geral</h1>
-      </div>
+      @for (item of mensagens; track $index) {
+        <article
+          class="message"
+          [class.user-message]="item.autor === 'usuario'"
+          [class.assistant-message]="item.autor === 'assistente'">
 
-      <button class="refresh-button" (click)="carregarDados()">
-        ↻ Atualizar dados
-      </button>
-    </header>
+          @if (item.autor === 'assistente') {
+            <div class="message-avatar">F</div>
+          }
 
-    <section class="welcome">
-      <div>
-        <h2>Seu dinheiro, sob controle.</h2>
-        <p>Acompanhe sua vida financeira em um só lugar.</p>
-      </div>
-      <div class="welcome-decoration">✦</div>
+          <div class="message-content">
+            <strong>
+              {{ item.autor === 'usuario' ? 'Você' : 'FinanceFlow' }}
+            </strong>
+            <p>{{ item.texto }}</p>
+          </div>
+
+        </article>
+      }
+
+      @if (carregando) {
+        <div class="typing">
+          FinanceFlow está consultando seus dados...
+        </div>
+      }
+
     </section>
 
-    @if (carregando) {
-      <div class="feedback">Carregando seus dados financeiros...</div>
-    }
+    @if (mostrandoFormulario) {
+      <section class="transaction-form">
 
-    @if (erro) {
-      <div class="error-message">{{ erro }}</div>
-    }
+        <h3>Nova movimentação</h3>
 
-    @if (resumo; as dados) {
-      <section class="cards-grid">
+        <label>Tipo</label>
+        <select [(ngModel)]="novoLancamento.tipo">
+          <option value="Despesa">Despesa</option>
+          <option value="Receita">Receita</option>
+        </select>
 
-        <article class="stat-card balance-card">
-          <div class="card-top">
-            <span>Saldo efetivado</span>
-            <span class="card-icon">◈</span>
-          </div>
-          <h2>{{ dados.saldo_efetivado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</h2>
-          <small>Saldo considerando movimentações realizadas</small>
-        </article>
+        <label>Descrição</label>
+        <input
+          type="text"
+          [(ngModel)]="novoLancamento.descricao"
+          placeholder="Ex.: Conta de internet">
 
-        <article class="stat-card">
-          <div class="card-top">
-            <span>Receitas totais</span>
-            <span class="card-icon green">↗</span>
-          </div>
-          <h2>{{ dados.receitas | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</h2>
-          <small class="positive">↑ Entradas financeiras</small>
-        </article>
+        <label>Categoria</label>
+        <input
+          type="text"
+          [(ngModel)]="novoLancamento.categoria"
+          placeholder="Ex.: Moradia">
 
-        <article class="stat-card">
-          <div class="card-top">
-            <span>Despesas totais</span>
-            <span class="card-icon red">↘</span>
-          </div>
-          <h2>{{ dados.despesas | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</h2>
-          <small class="negative">↓ Saídas financeiras</small>
-        </article>
+        <label>Valor (R$)</label>
+        <input
+          type="number"
+          min="0.01"
+          step="0.01"
+          [(ngModel)]="novoLancamento.valor">
 
-        <article class="stat-card">
-          <div class="card-top">
-            <span>Saldo previsto</span>
-            <span class="card-icon purple">◷</span>
-          </div>
-          <h2>{{ dados.saldo_previsto | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</h2>
-          <small>Considerando pendências</small>
-        </article>
+        <label>Data</label>
+        <input
+          type="date"
+          [(ngModel)]="novoLancamento.data">
+
+        <label>Conta</label>
+        <input
+          type="text"
+          [(ngModel)]="novoLancamento.conta">
+
+        <label>Status</label>
+        <select [(ngModel)]="novoLancamento.status">
+          <option value="Pendente">Pendente</option>
+          <option value="Pago">Pago</option>
+          <option value="Recebido">Recebido</option>
+        </select>
+
+        <button
+          class="submit-button"
+          (click)="salvarLancamento()"
+          [disabled]="carregando">
+          Salvar movimentação
+        </button>
 
       </section>
     }
 
-    <section class="content-grid">
-
-      <article class="panel transactions-panel">
-        <div class="panel-header">
-          <div>
-            <h3>Últimas movimentações</h3>
-            <p>Suas atividades financeiras recentes</p>
-          </div>
-          <span class="live-badge">● Dados atualizados</span>
-        </div>
-
-        @if (lancamentos.length > 0) {
-          <div class="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th>DESCRIÇÃO</th>
-                  <th>CATEGORIA</th>
-                  <th>DATA</th>
-                  <th>STATUS</th>
-                  <th>VALOR</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (item of lancamentosRecentes; track item.id) {
-                  <tr>
-                    <td>
-                      <div class="transaction-name">
-                        <span class="transaction-icon"
-                          [class.receita]="item.tipo.toLowerCase() === 'receita'"
-                          [class.despesa]="item.tipo.toLowerCase() === 'despesa'">
-                          {{ item.tipo.toLowerCase() === 'receita' ? '↗' : '↘' }}
-                        </span>
-                        <strong>{{ item.descricao }}</strong>
-                      </div>
-                    </td>
-                    <td>{{ item.categoria }}</td>
-                    <td>{{ item.data | date:'dd/MM/yyyy' }}</td>
-                    <td>
-                      <span class="status"
-                        [class.pago]="item.status.toLowerCase() === 'pago' || item.status.toLowerCase() === 'recebido'"
-                        [class.pendente]="item.status.toLowerCase() === 'pendente'">
-                        {{ item.status }}
-                      </span>
-                    </td>
-                    <td>
-                      <strong [class.amount-positive]="item.tipo.toLowerCase() === 'receita'"
-                        [class.amount-negative]="item.tipo.toLowerCase() === 'despesa'">
-                        {{ item.tipo.toLowerCase() === 'receita' ? '+' : '−' }}
-                        {{ item.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-                      </strong>
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        } @else if (!carregando) {
-          <div class="empty-state">Nenhuma movimentação encontrada.</div>
-        }
-      </article>
-
-      <aside class="panel assistant-panel">
-        <div class="assistant-symbol">✧</div>
-        <span class="assistant-label">FINANCEFLOW INTELLIGENCE</span>
-        <h3>Seu assistente financeiro</h3>
-        <p>Tenha mais clareza sobre suas finanças. Em breve, consulte seus gastos e receba análises usando linguagem natural.</p>
-
-        <div class="suggestion">
-          <span>✦</span>
-          Quanto gastei este mês?
-        </div>
-        <div class="suggestion">
-          <span>✦</span>
-          Quais são minhas maiores despesas?
-        </div>
-
-        <button class="assistant-button" disabled>
-          Assistente em desenvolvimento
-        </button>
-      </aside>
-
-    </section>
-
-    <footer>
-      FinanceFlow © 2026 · Gestão financeira inteligente
-      <span>Conectado à API FinanceFlow</span>
-    </footer>
-
   </main>
+
+  <footer class="input-area">
+    <div class="input-box">
+
+      <textarea
+        [(ngModel)]="mensagem"
+        (keydown.enter)="enviarMensagem(); $event.preventDefault()"
+        placeholder="Pergunte algo sobre suas finanças..."
+        rows="1">
+      </textarea>
+
+      <button
+        (click)="enviarMensagem()"
+        [disabled]="!mensagem.trim() || carregando">
+        ➤
+      </button>
+
+    </div>
+
+    <small>
+      FinanceFlow utiliza seus dados financeiros para responder às consultas.
+    </small>
+  </footer>
+
 </div>

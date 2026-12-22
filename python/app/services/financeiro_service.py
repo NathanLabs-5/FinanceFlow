@@ -1,3 +1,10 @@
+from app.domain.financeiro import (
+    consultar_saldo,
+    gastos_por_categoria,
+    listar_despesas,
+    gerar_resumo_mensal,
+    preparar_lancamentos,
+)
 from app.repositories import lancamento_repository
 from app.domain.financeiro import (
     consultar_saldo,
@@ -35,3 +42,17 @@ def obter_resumo_mensal(mes, ano):
 
 def cadastrar_lancamento(lancamento):
     return lancamento_repository.criar(lancamento)
+
+def obter_lancamentos():
+    registros = preparar_lancamentos(
+        lancamento_repository.listar_todos()
+    )
+
+    return [
+        {
+            **item,
+            "data": item["data"].isoformat() if item["data"] else None,
+            "valor": float(item["valor"]),
+        }
+        for item in registros
+    ]
