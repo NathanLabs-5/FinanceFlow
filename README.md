@@ -16,6 +16,17 @@
 
 ---
 
+## 🖥️ Interface da aplicação
+
+<p align="center">
+  <img width="100%" src="https://github.com/user-attachments/assets/5041ee72-0297-491d-abac-ce6ae81fe27e" alt="Interface principal do FinanceFlow" />
+</p>
+
+<p align="center">
+  <i>Interface principal do FinanceFlow.</i>
+</p>
+
+---
 
 ## 🚀 Sobre o projeto
 
@@ -48,13 +59,12 @@ O FinanceFlow possui uma arquitetura dividida em camadas, separando a interface,
                       |
                       | HTTP / JSON
                       v
-               FASTAPI - BACKEND
-                 API REST
+              FASTAPI - BACKEND
+                   API REST
                       |
                       v
-              GOOGLE SHEETS
-                Persistência
-```
+               GOOGLE SHEETS
+                  Persistência
 
 ### Responsabilidades
 
