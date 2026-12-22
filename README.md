@@ -2,17 +2,17 @@
 
 ### Seu dinheiro, seus dados, suas decisões.
 
-\<p align="center">   \<strong>Um assistente financeiro desenvolvido para transformar dados em informações acessíveis e facilitar o acompanhamento financeiro.\</strong> \</p>
+<p align="center">   <strong>Um assistente financeiro desenvolvido para transformar dados em informações acessíveis e facilitar o acompanhamento financeiro.</strong> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge\&logo=angular\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge&logo=googlesheets&logoColor=white](https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge\&logo=googlesheets\&logoColor=white)" /> \</p>
+<p align="center">   <img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge\&logo=angular\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge&logo=googlesheets&logoColor=white](https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge\&logo=googlesheets\&logoColor=white)" /> \</p>
 
 ---
 
 ## 📸 Visão geral
 
-\<p align="center">   \<img width="100%" src="[https://github.com/user-attachments/assets/acaf2a11-d04b-497e-9b08-ae05d98b1935](https://github.com/user-attachments/assets/acaf2a11-d04b-497e-9b08-ae05d98b1935)" alt="Interface principal do FinanceFlow" /> \</p>
+<p align="center">   \<img width="100%" src="[https://github.com/user-attachments/assets/acaf2a11-d04b-497e-9b08-ae05d98b1935](https://github.com/user-attachments/assets/acaf2a11-d04b-497e-9b08-ae05d98b1935)" alt="Interface principal do FinanceFlow" /> </p>
 
-\<p align="center">   \<i>Interface principal da aplicação FinanceFlow.\</i> \</p>
+<p align="center">   \<i>Interface principal da aplicação FinanceFlow.\</i> \</p>
 
 ## 🚀 Sobre o projeto
 
@@ -207,14 +207,14 @@ Durante seu desenvolvimento, foram trabalhados:
 
 Estudante de Sistemas de Informação, interessado em desenvolvimento Full Stack, arquitetura de software, APIs, infraestrutura e segurança da informação.
 
-\<p align="left">
+<p align="left">
 &#x20; \<a href="[https://github.com/NathanLabs-5](https://github.com/NathanLabs-5)">
 &#x20;   \<img src="[https://img.shields.io/badge/GitHub-NathanLabs--5-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-NathanLabs--5-181717?style=for-the-badge\&logo=github)" />
-&#x20; \</a>
-\</p>
+&#x20; </a>
+</p>
 
 ---
 
-\<p align="center">
+<p align="center">
 &#x20; \<strong>FinanceFlow — Transformando dados financeiros em decisões mais conscientes.\</strong>
-\</p>
+</p>
