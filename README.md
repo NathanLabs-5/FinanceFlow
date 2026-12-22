@@ -219,5 +219,5 @@ Estudante de Sistemas de Informação, interessado em desenvolvimento Full Stack
 ---
 
 <p align="center">
-&#x20; \<strong>FinanceFlow — Transformando dados financeiros em decisões mais conscientes.\</strong>
+&#x20; <strong>FinanceFlow — Transformando dados financeiros em decisões mais conscientes.</strong>
 </p>
