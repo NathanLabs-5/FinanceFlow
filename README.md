@@ -71,13 +71,144 @@ O FinanceFlow foi desenvolvido com uma arquitetura dividida em camadas, separand
 - Angular
 - TypeScript
 - HTML5
-# Clone o projeto
+- CSS3
+- Angular Forms
+- Angular HttpClient
+
+### Backend
+- Python
+- FastAPI
+- Pydantic
+- Uvicorn
+- GSpread
+
+### Integrações
+- Google Sheets API
+- Google Cloud Service Account
+
+## 🔌 API REST
+
+O backend disponibiliza endpoints para consultar e manipular informações financeiras.
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/financeiro/resumo` | Retorna o resumo financeiro |
+| GET | `/financeiro/categorias` | Retorna os gastos por categoria |
+| GET | `/financeiro/lancamentos` | Lista os lançamentos |
+| POST | `/financeiro/lancamentos` | Registra uma nova movimentação |
+
+A documentação interativa da API está disponível através do Swagger UI:
+
+```text
+http://localhost:8000/docs
+```
+
+## ⚙️ Executando o projeto
+
+### Pré-requisitos
+
+- Python
+- Node.js e npm
+- Credenciais do Google Cloud com acesso à Google Sheets API
+
+### 1. Clone o repositório
+
+```bash
 git clone https://github.com/NathanLabs-5/FinanceFlow.git
 
 cd FinanceFlow
+```
 
-# Instale as dependências previamente
-# Configure as credenciais e o ambiente
+### 2. Configure o ambiente
 
-# Inicie o FinanceFlow
+Crie o ambiente virtual Python:
+
+```bash
+python -m venv .venv
+```
+
+Ative o ambiente:
+
+```bash
+source .venv/bin/activate
+```
+
+Instale as dependências do backend conforme o arquivo de dependências do projeto.
+
+Configure as credenciais do Google Sheets e as variáveis de ambiente necessárias.
+
+Instale as dependências do frontend:
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+### 3. Inicie a aplicação
+
+Com as dependências e configurações preparadas, basta executar:
+
+```bash
 ./start.sh
+```
+
+O script inicia automaticamente:
+
+- **Backend:** FastAPI em `http://localhost:8000`
+- **Frontend:** Angular em `http://localhost:4200`
+
+Para encerrar os serviços, pressione `Ctrl + C` no terminal.
+
+## 🔐 Segurança
+
+O projeto utiliza credenciais externas para acessar os serviços do Google.
+
+Algumas práticas consideradas na organização:
+
+- Separação de credenciais e código-fonte.
+- Utilização de variáveis de ambiente.
+- Comunicação entre frontend e backend por API REST.
+- Validação dos dados recebidos pela API.
+
+**Importante:** credenciais, arquivos `.env` e chaves de Service Account não devem ser publicados no repositório.
+
+O FinanceFlow é um projeto de portfólio e estudo. Para utilização com dados financeiros reais, são necessárias implementações adicionais de autenticação, autorização e proteção de dados.
+
+## 🎯 Objetivos de desenvolvimento
+
+O FinanceFlow representa uma experiência prática de desenvolvimento Full Stack, integração de serviços e construção de aplicações.
+
+Durante seu desenvolvimento, foram trabalhados:
+
+- Desenvolvimento de APIs REST com Python e FastAPI.
+- Desenvolvimento de interfaces com Angular e TypeScript.
+- Integração entre frontend e backend.
+- Modelagem e validação de dados.
+- Integração com serviços externos do Google.
+- Organização de código e separação de responsabilidades.
+- Automação da inicialização dos serviços.
+
+## 🔮 Próximos passos
+
+- [ ] Containerização com Docker e Docker Compose.
+- [ ] Implementação de autenticação e autorização.
+- [ ] Testes automatizados para frontend e backend.
+- [ ] Melhorias na visualização de indicadores financeiros.
+- [ ] Deploy em ambiente de nuvem.
+- [ ] Monitoramento e observabilidade.
+- [ ] Aprimoramentos de segurança.
+
+## 👨‍💻 Desenvolvedor
+
+**Nathan Silva Freitas**
+
+Estudante de Sistemas de Informação, interessado em desenvolvimento Full Stack, arquitetura de software, APIs, infraestrutura e segurança da informação.
+
+[![GitHub](https://img.shields.io/badge/GitHub-NathanLabs--5-181717?style=for-the-badge&logo=github)](https://github.com/NathanLabs-5)
+
+---
+
+<p align="center">
+  <strong>FinanceFlow — Transformando dados financeiros em decisões mais conscientes.</strong>
+</p>
